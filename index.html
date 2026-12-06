@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PharmaBatna</title>
+<meta name="description" content="PharmaBatna – اعثر على دوائك في باتنة">
+<meta name="theme-color" content="#0B8F5A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230B8F5A%27/%3E%3Cpath d=%27M42 20h16v22h22v16H58v22H42V58H20V42h22z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F2F7F4;--card:#fff;--tx:#14302A;--mut:#60756C;--g:#0B8F5A;--g2:#0A6B47;--soft:#E3F3EB;--bd:#DCE8E1;--err:#B00020;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1814;--card:#16251F;--tx:#E6F1EC;--mut:#9DB3A9;--g:#2FC486;--g2:#1B8A5E;--soft:#1E3329;--bd:#27392F;--err:#FF8A98;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1814;--card:#16251F;--tx:#E6F1EC;--mut:#9DB3A9;--g:#2FC486;--g2:#1B8A5E;--soft:#1E3329;--bd:#27392F;--err:#FF8A98;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:520px;margin:0 auto;padding-bottom:84px;min-height:100vh}
+.top{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:16px 16px 26px;border-radius:0 0 26px 26px}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center}
+.logo i{background:#fff;color:var(--g2);width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal}
+.pill{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:20px;padding:7px 12px;font-weight:700;cursor:pointer}
+.top p{margin:14px 0 0;opacity:.92;font-size:14px}
+.sb{margin:-26px 14px 0;background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;align-items:center;gap:8px;padding:4px 14px;cursor:pointer}
+.sb input{flex:1;border:0;background:none;color:var(--tx);font-size:16px;padding:12px 0;outline:none}
+main{padding:14px}
+h2{font-size:16px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;display:grid;gap:6px;text-align:start}
+.tile .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.tile b{font-size:14px}.tile span{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;display:grid;gap:6px}
+.card b{font-size:15px}.mut{color:var(--mut);font-size:13px}
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;width:fit-content}
+.available,.ok{background:#0B8F5A}.limited{background:#B06800}.temp_unavailable{background:#9A4D00}.out_of_stock{background:#B00020}.pend{background:#6B7A74}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--g);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn.o{background:var(--card);color:var(--g);border:1px solid var(--g)}
+.btn.w{width:100%;text-align:center}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}.empty div{font-size:38px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin-top:6px;font-family:inherit}
+label{font-size:13px;color:var(--mut);display:block;margin-top:10px}
+a.l{color:var(--g);font-weight:700;text-decoration:none}
+.lgo{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none;overflow:hidden}
+.lgo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.band{height:70px;border-radius:12px;display:grid;place-items:center;font-size:32px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav div{display:flex;max-width:520px;margin:0 auto}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px;font-size:11px;cursor:pointer}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--g);font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.6}
+.src{font-size:12px}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px;font-family:sans-serif">PharmaBatna…</p></div><noscript><p style="padding:24px">JavaScript is required / يلزم تفعيل JavaScript</p></noscript><nav><div id="nav"></div></nav><div id="sh"></div>
+<script>
+window.addEventListener("error",function(e){var a=document.getElementById("app");if(a&&a.textContent.indexOf("PharmaBatna…")===0)a.innerHTML="<pre style=\"padding:16px;white-space:pre-wrap\">"+String(e.message)+"</pre>"});
+const D={
+fr:{dir:'ltr',lang:'العربية',tag:'Trouvez votre médicament à Batna',tabs:['Accueil','Médicament','Pharmacies','Emplois','Entreprises'],
+sp:'Rechercher un médicament…',quick:'Services',q1:'Où trouver mon médicament ?',q1d:'Pharmacies ayant confirmé',q2:'Pharmacies de garde',q2d:'Nuit et week-end',q3:'Offres d’emploi',q3d:'Pharmacie et santé',q4:'Entreprises et labos',q4d:'Industrie pharmaceutique locale',
+com:'Communes',all:'Toutes',noPh:'Aucune pharmacie enregistrée dans cette zone pour l’instant.',noPhD:'Les pharmacies s’inscrivent puis sont vérifiées par l’administration.',
+reg:'Inscrire ma pharmacie',name:'Nom',addr:'Adresse',tel:'Téléphone',guard:'Pharmacie de garde',save:'Enregistrer',cancel:'Annuler',
+pend:'En attente de vérification',ver:'Vérifiée',verBtn:'Vérifier (admin démo)',stock:'Mettre à jour le stock',med:'Médicament',status:'Statut',
+st:{available:'Disponible',limited:'Disponibilité limitée',temp_unavailable:'Temporairement indisponible',out_of_stock:'Rupture de stock'},
+ph:'Nom du médicament',hint:'Tapez au moins 2 lettres.',noR:'Aucune pharmacie vérifiée n’a confirmé ce médicament depuis moins de 48 h.',
+conf:'Confirmé',ago:h=>h<1?'à l’instant':'il y a '+h+' h',call:'Appeler',map:'Itinéraire',disc:'Information non médicale : aucune substitution n’est proposée. Confirmez toujours auprès de la pharmacie.',
+duty:'De garde',dutyNote:'Les gardes doivent venir d’une source officielle vérifiée. Aucune liste officielle n’a pu être consultée ici.',
+jobs:'Offres d’emploi',post:'Publier une offre',title:'Intitulé du poste',emp:'Employeur',desc:'Description',contact:'Contact (tél. ou e-mail)',noJ:'Aucune offre publiée pour le moment.',type:'Contrat',
+orgs:'Industrie pharmaceutique à Batna',src:'Source',res:'Ressources universitaires',fac:'Faculté de Médecine de Batna',facd:'Cité Ezzohor, Batna 05000',dep:'Département de Pharmacie',
+demoN:'Les entreprises ci-dessus proviennent d’articles de presse ; elles ne sont pas encore vérifiées par l’application.',
+co:[
+['Saïdal — Unité commerciale Est','Groupe public',
+'Dépôt de distribution de l’Est (zone industrielle de Batna, capacité de 12 millions d’unités) ; projets de matière première : paracétamol, cristaux d’insuline, médicaments cardiovasculaires, antidiabétiques et anti-inflammatoires.',
+'https://algerie-eco.com/?p=332119'],
+['Chark Pharm','Zone industrielle d’Aïn Yagout','Unité de production de dispositifs de mesure de la glycémie (bandelettes du lecteur).','https://algerie-eco.com/2023/02/01/bandelettes-du-lecteur-de-glycemie-une-unite-de-production-mise-en-service-en-mars-prochain-a-batna/'],
+['Unité de fabrication de N’Gaous','Fabrication de médicaments','Produits algériens et produits sous licence d’une société pharmaceutique italienne (premiers tests de production).','https://www.algerie360.com/batna-premiers-tests-de-production-dans-une-unite-de-fabrication-de-medicaments-a-ngaous/'],
+['Projet d’usine d’anticancéreux','Investissement privé','Projet présenté lors d’une visite ministérielle à Aïn Yagout, en partenariat avec un opérateur étranger.','https://algerie-eco.com/?p=165375']]},
+ar:{dir:'rtl',lang:'Français',tag:'اعثر على دوائك في باتنة',tabs:['الرئيسية','دوائي','الصيدليات','الوظائف','الشركات'],
+sp:'ابحث عن دواء…',quick:'الخدمات',q1:'أين أجد دوائي؟',q1d:'صيدليات أكدت التوفر',q2:'صيدليات المناوبة',q2d:'الليل ونهاية الأسبوع',q3:'عروض العمل',q3d:'الصيدلة والصحة',q4:'الشركات والمخابر',q4d:'الصناعة الصيدلانية المحلية',
+com:'البلديات',all:'الكل',noPh:'لا توجد صيدلية مسجلة في هذه المنطقة حاليًا.',noPhD:'تسجّل الصيدليات ثم تتحقق منها الإدارة.',
+reg:'تسجيل صيدليتي',name:'الاسم',addr:'العنوان',tel:'الهاتف',guard:'صيدلية مناوبة',save:'حفظ',cancel:'إلغاء',
+pend:'بانتظار التحقق',ver:'موثَّقة',verBtn:'توثيق (مدير تجريبي)',stock:'تحديث المخزون',med:'الدواء',status:'الحالة',
+st:{available:'متوفر',limited:'توفر محدود',temp_unavailable:'غير متوفر مؤقتًا',out_of_stock:'نفاد المخزون'},
+ph:'اسم الدواء',hint:'اكتب حرفين على الأقل.',noR:'لا توجد صيدلية موثَّقة أكدت توفر هذا الدواء خلال آخر 48 ساعة.',
+conf:'آخر تأكيد',ago:h=>h<1?'الآن':'منذ '+h+' ساعة',call:'اتصال',map:'الاتجاهات',disc:'معلومة غير طبية: لا نقترح أي بديل للدواء. تأكد دائمًا من الصيدلية.',
+duty:'مناوبة',dutyNote:'يجب أن تأتي المناوبات من مصدر رسمي موثوق. لم أتمكن هنا من الاطلاع على قائمة رسمية.',
+jobs:'عروض العمل',post:'نشر عرض',title:'عنوان الوظيفة',emp:'صاحب العمل',desc:'الوصف',contact:'الاتصال (هاتف أو بريد)',noJ:'لا توجد عروض منشورة حاليًا.',type:'العقد',
+orgs:'الصناعة الصيدلانية في باتنة',src:'المصدر',res:'مراجع جامعية',fac:'كلية الطب بباتنة',facd:'حي الزهور، باتنة 05000',dep:'قسم الصيدلة',
+demoN:'الشركات أعلاه مأخوذة من مقالات صحفية، ولم يتحقق منها التطبيق بعد.',
+co:[
+['صيدال — الوحدة التجارية شرق','مجمع عمومي',
+'مخزن توزيع الأدوية للشرق (المنطقة الصناعية بباتنة، سعة 12 مليون وحدة)، ومشاريع مواد أولية: الباراسيتامول، بلورات الأنسولين، أدوية القلب والسكري ومضادات الالتهاب.',
+'https://algerie-eco.com/?p=332119'],
+['شرق فارم (Chark Pharm)','المنطقة الصناعية عين ياقوت','وحدة إنتاج أجهزة قياس سكر الدم (شرائح القارئ).','https://algerie-eco.com/2023/02/01/bandelettes-du-lecteur-de-glycemie-une-unite-de-production-mise-en-service-en-mars-prochain-a-batna/'],
+['وحدة تصنيع الأدوية بنقاوس','تصنيع الأدوية','منتجات جزائرية وأخرى برخصة من شركة صيدلانية إيطالية (اختبارات الإنتاج الأولى).','https://www.algerie360.com/batna-premiers-tests-de-production-dans-une-unite-de-fabrication-de-medicaments-a-ngaous/'],
+['مشروع مصنع أدوية السرطان','استثمار خاص','مشروع عُرض خلال زيارة وزارية لعين ياقوت، بشراكة مع متعامل أجنبي.','https://algerie-eco.com/?p=165375']]}};
+Object.assign(D.fr,{addLogo:'Ajouter le logo',sp:'Photographier mon médicament',q1d:'Photo de l’ordonnance',cap:'Photographiez votre ordonnance ou la boîte du médicament',take:'Prendre une photo',imp:'Importer',priv:'Votre image reste privée. Elle n’est envoyée qu’avec votre accord.',where:'Zone de recherche',consent:'J’accepte d’envoyer cette image aux pharmacies vérifiées de cette commune.',send:'Envoyer aux pharmacies',retake:'Changer la photo',mine:'Mes demandes',wait:'En attente de réponses des pharmacies…',reqs:'Demandes',noReq:'Aucune demande dans cette commune.',reqNote:'Répondez selon votre stock réel.'});
+Object.assign(D.ar,{addLogo:'إضافة الشعار',sp:'صوّر دوائي',q1d:'صوّر الوصفة الطبية',cap:'صوّر وصفتك الطبية أو علبة الدواء',take:'التقاط صورة',imp:'استيراد من المعرض',priv:'صورتك خاصة ولا تُرسل إلا بموافقتك.',where:'منطقة البحث',consent:'أوافق على إرسال هذه الصورة إلى الصيدليات الموثَّقة في هذه البلدية.',send:'إرسال إلى الصيدليات',retake:'تغيير الصورة',mine:'طلباتي',wait:'بانتظار ردود الصيدليات…',reqs:'الطلبات',noReq:'لا توجد طلبات في هذه البلدية.',reqNote:'أجب حسب مخزونك الفعلي.'});
+const COM=['Batna','Barika','Aïn Touta','Arris','El Madher','Tazoult','Timgad','Aïn Yagout','Sefiane','Bouzina','Djerma','Fesdis','Ras El Aioun','Teniet El Abed','N’Gaous'];
+const CAT=['Paracétamol 1000 mg','Amoxicilline 500 mg','Amoxicilline + acide clavulanique','Salbutamol (inhalateur)','Metformine 850 mg','Insuline','Oméprazole 20 mg','Ibuprofène 400 mg'];
+let L='ar',tab=0,q='',com='',gOnly=false,S={ph:[],av:[],jb:[]};
+try{L=localStorage.getItem('pb_l')||'ar';S=JSON.parse(localStorage.getItem('pb_s'))||S}catch(e){}
+S.rq=S.rq||[];S.lg=S.lg||{};let draft={img:null,c:'Batna',ok:false};
+const save=()=>{try{localStorage.setItem('pb_s',JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),t=()=>D[L];
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC=['🏠','💊','🏥','💼','🏢'];
+function go(i){tab=i;draw()}
+function draw(){const x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;
+$('nav').innerHTML=x.tabs.map((n,i)=>`<button class="${i===tab?'on':''}" onclick="go(${i})"><span>${IC[i]}</span>${n}</button>`).join('');
+const top=`<div class="top"><div class="bar"><div class="logo"><i>✚</i>PharmaBatna</div><button class="pill" onclick="toggleLang()">${x.lang}</button></div><p>${x.tag}</p></div>`;
+let h='';
+if(tab===0){h=top+`<main><h2>${x.quick}</h2><div class="grid">
+${[[1,'💊',x.q1,x.q1d],[2,'🌙',x.q2,x.q2d],[3,'💼',x.q3,x.q3d],[4,'🏭',x.q4,x.q4d]].map(([i,ic,a,b])=>`<div class="tile" onclick="${i===2?'gOnly=true;':''}go(${i===4?4:i})"><div class="ic">${ic}</div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+<h2>${x.com}</h2><div class="scroll">${COM.map(c=>`<button class="chip" onclick="com='${c.replace("'","\\'")}';go(2)">${E(c)}</button>`).join('')}</div>
+<div class="note">${x.disc}</div></main>`}
+else if(tab===1){h=capUI();h+=`<main style="padding-top:0"><h2>${x.med}</h2><input id="q" type="search" placeholder="${x.ph}" value="${E(q)}" oninput="q=this.value;res()"><div class="scroll" style="margin-top:8px">${CAT.map(c=>`<button class="chip" onclick="q='${c.replace("'","\\'")}';draw()">${E(c)}</button>`).join('')}</div><div id="res"></div><div class="note">${x.disc}</div></main>`}
+else if(tab===2){const list=S.ph.filter(p=>(!com||p.c===com)&&(!gOnly||p.g));
+h=`<main><div class="row" style="justify-content:space-between"><b style="font-size:18px">${x.tabs[2]}</b><button class="btn" onclick="regSheet()">＋ ${x.reg}</button></div>
+<div class="scroll" style="margin-top:10px"><button class="chip ${!com&&!gOnly?'on':''}" onclick="com='';gOnly=false;draw()">${x.all}</button><button class="chip ${gOnly?'on':''}" onclick="gOnly=!gOnly;draw()">🌙 ${x.duty}</button>${COM.map(c=>`<button class="chip ${com===c?'on':''}" onclick="com='${c.replace("'","\\'")}';draw()">${E(c)}</button>`).join('')}</div>
+${gOnly?`<div class="card mut">ℹ️ ${x.dutyNote}</div>`:''}
+${list.length?list.map(pc).join(''):`<div class="empty"><div>🏥</div><b>${x.noPh}</b><p>${x.noPhD}</p></div>`}</main>`}
+else if(tab===3){h=`<main><div class="row" style="justify-content:space-between"><b style="font-size:18px">${x.jobs}</b><button class="btn" onclick="jobSheet()">＋ ${x.post}</button></div>
+${S.jb.length?S.jb.map(j=>`<div class="card"><b>${E(j.t)}</b><span class="mut">${E(j.e)} · ${E(j.c)}</span><span>${E(j.d)}</span><a class="l" href="${j.k.includes('@')?'mailto:':'tel:'}${E(j.k)}">${E(j.k)}</a></div>`).join(''):`<div class="empty"><div>💼</div><b>${x.noJ}</b></div>`}</main>`}
+else{h=`<main><b style="font-size:18px">${x.orgs}</b>${x.co.map((c,i)=>`<div class="card"><div class="row" style="flex-wrap:nowrap">${lg(i)}<div><b>${E(c[0])}</b><div class="mut">${E(c[1])}</div></div></div><span>${E(c[2])}</span><div class="row"><a class="l src" href="${E(c[3])}" target="_blank" rel="noopener noreferrer">🔗 ${x.src}</a><label class="chip" style="margin:0;display:inline-block">${x.addLogo}<input type="file" accept="image/*" hidden onchange="setLogo(${i},this)"></label></div></div>`).join('')}<h2>${x.res}</h2><div class="card"><b>${x.fac}</b><span class="mut">${x.dep} · ${x.facd}</span></div><div class="note">${x.demoN}</div></main>`}
+$('app').innerHTML=h;if(tab===1)res()}
+function pc(p){const x=t();return `<div class="card"><b>${E(p.n)} ${p.g?'🌙':''}</b><span class="mut">${E(p.a)} — ${E(p.c)}</span>
+<span class="badge ${p.v?'ok':'pend'}">${p.v?x.ver:x.pend}</span>
+<div class="row">${p.tl?`<a class="l" href="tel:${E(p.tl)}">📞 ${x.call}</a>`:''}<a class="l" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' '+p.c+' Algérie')}" target="_blank" rel="noopener">📍 ${x.map}</a></div>
+<div class="row">${p.v?`<button class="btn o" onclick="stockSheet('${p.id}')">${x.stock}</button><button class="btn o" onclick="reqSheet('${p.id}')">📷 ${x.reqs} (${S.rq.filter(r=>r.c===p.c).length})</button>`:`<button class="btn o" onclick="verify('${p.id}')">${x.verBtn}</button>`}</div></div>`}
+function res(){const x=t(),r=$('res'),s=q.trim().toLowerCase();if(!r)return;
+if(s.length<2){r.innerHTML=`<div class="empty"><div>🔎</div>${x.hint}</div>`;return}
+const lim=Date.now()-48*36e5;
+const o=S.av.filter(a=>a.m.toLowerCase().includes(s)&&a.ts>=lim).map(a=>[a,S.ph.find(p=>p.id===a.p&&p.v)]).filter(z=>z[1]).sort((a,b)=>b[0].ts-a[0].ts);
+r.innerHTML=o.length?o.map(([a,p])=>`<div class="card"><b>${E(a.m)}</b><span class="badge ${a.s}">${x.st[a.s]}</span><span>${E(p.n)} · ${E(p.c)}</span><span class="mut">${x.conf}: ${x.ago(Math.floor((Date.now()-a.ts)/36e5))}</span>
+<div class="row">${p.tl?`<a class="l" href="tel:${E(p.tl)}">📞 ${x.call}</a>`:''}<a class="l" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' '+p.c+' Algérie')}" target="_blank" rel="noopener">📍 ${x.map}</a></div></div>`).join(''):`<div class="empty"><div>🕓</div>${x.noR}</div>`}
+function sheet(h){$('sh').innerHTML=`<div class="sheet" onclick="if(event.target===this)closeS()"><div>${h}</div></div>`}
+function closeS(){$('sh').innerHTML=''}
+function regSheet(){const x=t();sheet(`<b style="font-size:17px">${x.reg}</b><label>${x.name}</label><input id="a1"><label>${x.com}</label><select id="a2">${COM.map(c=>`<option>${E(c)}</option>`).join('')}</select><label>${x.addr}</label><input id="a3"><label>${x.tel}</label><input id="a4" type="tel"><label><input id="a5" type="checkbox" style="width:auto"> ${x.guard}</label><div class="row" style="margin-top:14px"><button class="btn" onclick="regSave()">${x.save}</button><button class="btn o" onclick="closeS()">${x.cancel}</button></div>`)}
+function regSave(){const n=$('a1').value.trim();if(!n){$('a1').focus();return}
+S.ph.push({id:'p'+Date.now(),n,c:$('a2').value,a:$('a3').value.trim(),tl:$('a4').value.trim(),g:$('a5').checked,v:false});save();closeS();tab=2;com='';draw()}
+function verify(id){const p=S.ph.find(z=>z.id===id);if(p){p.v=true;save();draw()}}
+function stockSheet(id){const x=t();sheet(`<b style="font-size:17px">${x.stock}</b><label>${x.med}</label><input id="b1" list="cat">
+<datalist id="cat">${CAT.map(c=>`<option value="${E(c)}">`).join('')}</datalist><label>${x.status}</label><select id="b2">${Object.keys(x.st).map(k=>`<option value="${k}">${x.st[k]}</option>`).join('')}</select>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="stSave('${id}')">${x.save}</button><button class="btn o" onclick="closeS()">${x.cancel}</button></div>`)}
+function stSave(id){const m=$('b1').value.trim();if(!m){$('b1').focus();return}
+S.av=S.av.filter(a=>!(a.p===id&&a.m.toLowerCase()===m.toLowerCase()));S.av.push({p:id,m,s:$('b2').value,ts:Date.now()});save();closeS();q=m;go(1)}
+function jobSheet(){const x=t();sheet(`<b style="font-size:17px">${x.post}</b><label>${x.title}</label><input id="c1"><label>${x.emp}</label><input id="c2"><label>${x.com}</label><select id="c3">${COM.map(c=>`<option>${E(c)}</option>`).join('')}</select><label>${x.desc}</label><textarea id="c4" rows="3"></textarea><label>${x.contact}</label><input id="c5">
+<div class="row" style="margin-top:14px"><button class="btn" onclick="jSave()">${x.save}</button><button class="btn o" onclick="closeS()">${x.cancel}</button></div>`)}
+function jSave(){const a=$('c1').value.trim(),k=$('c5').value.trim();if(!a||!k){(a?$('c5'):$('c1')).focus();return}
+S.jb.unshift({t:a,e:$('c2').value.trim(),c:$('c3').value,d:$('c4').value.trim(),k});save();closeS();draw()}
+function capUI(){const x=t();
+const mine=S.rq.map(r=>`<div class="card"><div class="row"><img src="${r.img}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px"><div><b>${E(r.c)}</b><div class="mut">${x.ago(Math.floor((Date.now()-r.ts)/36e5))}</div></div></div>${r.rp.length?r.rp.map(z=>{const p=S.ph.find(k=>k.id===z.p)||{};return `<div class="row"><span class="badge ${z.s}">${x.st[z.s]}</span><span>${E(p.n)}</span>${p.tl?`<a class="l" href="tel:${E(p.tl)}">📞</a>`:''}</div>`}).join(''):`<span class="mut">⏳ ${x.wait}</span>`}</div>`).join('');
+return `<main><div class="card" style="text-align:center;border-style:dashed"><div style="font-size:44px">📷</div><b>${x.cap}</b>
+${draft.img?`<img src="${draft.img}" alt="" style="width:100%;border-radius:12px">`:''}
+<div class="row" style="justify-content:center"><label class="btn" style="margin:0;color:#fff">${draft.img?x.retake:x.take}<input type="file" accept="image/*" capture="environment" hidden onchange="pick(this)"></label><label class="btn o" style="margin:0">${x.imp}<input type="file" accept="image/*" hidden onchange="pick(this)"></label></div>
+<span class="mut">🔒 ${x.priv}</span></div>
+${draft.img?`<label>${x.where}</label><select onchange="draft.c=this.value">${COM.map(c=>`<option ${c===draft.c?'selected':''}>${E(c)}</option>`).join('')}</select><label style="display:flex;gap:8px;align-items:flex-start;color:var(--tx)"><input type="checkbox" style="width:auto;margin:3px" ${draft.ok?'checked':''} onchange="draft.ok=this.checked;$('sd').disabled=!this.checked"><span>${x.consent}</span></label><button id="sd" class="btn w" style="margin-top:12px;${''}" ${draft.ok?'':'disabled'} onclick="sendReq()">${x.send}</button>`:''}
+${S.rq.length?`<h2>${x.mine}</h2>${mine}`:''}<div class="note">${x.disc}</div></main>`}
+function pick(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);draft.img=c.toDataURL('image/jpeg',.7);draft.ok=false;draw()};im.src=r.result};r.readAsDataURL(f)}
+function sendReq(){if(!draft.ok||!draft.img)return;S.rq.unshift({id:'r'+Date.now(),img:draft.img,c:draft.c,ts:Date.now(),rp:[]});save();draft={img:null,c:draft.c,ok:false};draw()}
+function reqSheet(pid){const x=t(),p=S.ph.find(z=>z.id===pid);const l=S.rq.filter(r=>r.c===p.c);
+sheet(`<b style="font-size:17px">${x.reqs} — ${E(p.n)}</b><div class="mut">${x.reqNote}</div>${l.length?l.map(r=>{const m=r.rp.find(z=>z.p===pid);return `<div class="card"><img src="${r.img}" alt="" style="width:100%;border-radius:12px">${m?`<span class="badge ${m.s}">${x.st[m.s]}</span>`:''}<div class="row">${['available','limited','out_of_stock'].map(s=>`<button class="btn o" onclick="reply('${r.id}','${pid}','${s}')">${x.st[s]}</button>`).join('')}</div></div>`}).join(''):`<div class="empty">${x.noReq}</div>`}<div class="row" style="margin-top:12px"><button class="btn o" onclick="closeS()">${x.cancel}</button></div>`)}
+function reply(rid,pid,s){const r=S.rq.find(z=>z.id===rid);r.rp=r.rp.filter(z=>z.p!==pid);r.rp.push({p:pid,s,ts:Date.now()});save();reqSheet(pid)}
+const CL=[['#0B6B47','#3FBF8A','🏭'],['#1F5FA8','#5AA0E0','🩸'],['#8A4B12','#E0A458','💊'],['#6A3FA0','#B08AE0','🧬']],INI=['SD','CP','NG','AC'];
+function lg(i){const u=(S.lg||{})[i];return u?`<div class="lgo"><img src="${u}" alt=""></div>`:`<div class="lgo" style="background:${CL[i][0]}">${INI[i]}</div>`}
+function setLogo(i,el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.lg=S.lg||{};S.lg[i]=c.toDataURL('image/png');save();draw()};im.src=r.result};r.readAsDataURL(f)}
+function toggleLang(){L=L==='ar'?'fr':'ar';try{localStorage.setItem('pb_l',L)}catch(e){}draw()}
+try{if(!S||typeof S!=='object'||!Array.isArray(S.ph)||!Array.isArray(S.jb)||!Array.isArray(S.av))S={ph:[],av:[],jb:[],rq:[],lg:{}};draw()}catch(e){try{localStorage.removeItem('pb_s')}catch(_){}S={ph:[],av:[],jb:[],rq:[],lg:{}};try{draw()}catch(e2){$('app').innerHTML='<pre style="padding:16px;white-space:pre-wrap">'+E(e2&&e2.message)+'</pre>'}}
+</script>
+</body>
+</html>
